@@ -14,11 +14,13 @@ import { getRelatedPosts } from "@/lib/related-content";
 import { getFeaturedPosts } from "@/lib/featured-posts";
 import { heroImageFor, preloadHeroImage } from "@/lib/preload-hero-image";
 import { redirectToCanonicalSlug } from "@/lib/canonical-slug";
+import { hiddenPostRobots, isPostHiddenFromSearch } from "@/lib/search-hidden-posts";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getDetail<Post>(`/posts/${slug}`);
-  return contentMetadata(post, "Tin tức | Hà Thành Home", `/tin-tuc/${post?.slug ?? slug}`);
+  const metadata = contentMetadata(post, "Tin tức | Hà Thành Home", `/tin-tuc/${post?.slug ?? slug}`);
+  return isPostHiddenFromSearch(post?.slug) ? { ...metadata, robots: hiddenPostRobots } : metadata;
 }
 
 export default async function PostDetailPage({ params }: { params: Promise<{ slug: string }> }) {

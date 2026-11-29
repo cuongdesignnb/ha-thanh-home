@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/seo/site";
 import { apiBase, hasMeaningfulContentHtml, legacySlugComparisonKey, normalizeLegacyServiceSlug } from "@/lib/api";
 import { isUsableSlug } from "@/lib/content-validation";
 import { isLegacyRedirectSource } from "@/lib/legacy-redirects";
+import { isPostHiddenFromSearch } from "@/lib/search-hidden-posts";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -71,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
-    ...posts.filter((p) => isUsableSlug(p.slug)).map((p) => ({
+    ...posts.filter((p) => isUsableSlug(p.slug) && !isPostHiddenFromSearch(p.slug)).map((p) => ({
       url: `${base}/tin-tuc/${p.slug}`,
       lastModified: p.updatedAt || p.publishedAt ? new Date(p.updatedAt || p.publishedAt!) : undefined,
       changeFrequency: "weekly" as const,
