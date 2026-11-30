@@ -21,6 +21,14 @@ async function fetchSlugs(path: string): Promise<ApiItem[]> {
   }
 }
 
+/**
+ * A slug with raw Vietnamese letters (e.g. "lương") 404s once a crawler percent-encodes it, and its ASCII form
+ * may already redirect elsewhere. Only plain ASCII slugs are safe to advertise.
+ */
+function isAsciiSlug(slug: string) {
+  return /^[!-~]+$/.test(slug);
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
 
@@ -96,7 +104,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const legacyCanonicalRoutes = Array.from(
     new Map(
       legacyServices
-        .filter((service) => isUsableSlug(service.slug) && !isLegacyRedirectSource(`/${service.slug}`) && hasMeaningfulContentHtml(service.contentHtml))
+        .filter(
+          (service) =>
+            isUsableSlug(service.slug) &&
+            isAsciiSlug(service.slug!) &&
+            !isLegacyRedirectSource(`/${service.slug}`) &&
+            !isLegacyRedirectSource(`/${legacySlugComparisonKey(service.slug!)}`) &&
+            hasMeaningfulContentHtml(service.contentHtml),
+        )
         .map((service) => [normalizeLegacyServiceSlug(service.slug!), service]),
     ).entries(),
   )

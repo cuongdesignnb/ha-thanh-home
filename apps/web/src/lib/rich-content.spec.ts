@@ -10,7 +10,7 @@ import {
 } from "./rich-content";
 import { getLegacyRedirectTarget, isLegacyRedirectSource } from "./legacy-redirects";
 import { getMalformedLegacyTarget, proxy } from "../proxy";
-import { legacySlugComparisonKey, normalizeMenuItems, normalizeMenuUrl } from "./api";
+import { cleanMetadataTitle, legacySlugComparisonKey, normalizeMenuItems, normalizeMenuUrl } from "./api";
 import { deadInternalHrefPaths } from "./dead-internal-hrefs";
 import { internalCanonicalHrefTargets } from "./internal-href-targets";
 import { buildPaginationItems, buildProjectCatalogCanonical, buildProjectCatalogPageHref, isCatalogPageOutOfRange } from "./project-catalog-pagination";
@@ -612,3 +612,9 @@ assert.equal(lazyLoadContentImages('<imgx>'), '<imgx>');
 assert.ok(prepareDetailHtml('<h1>T</h1><img src="/a.webp">').endsWith('<img src="/a.webp" loading="lazy" decoding="async">'));
 
 console.log("SEO rich-content regression tests passed");
+
+// Brand/domain suffixes are stripped so the layout template does not append the brand twice.
+assert.equal(cleanMetadataTitle("Chính Sách Báo Giá | Hathanhhome.vn"), "Chính Sách Báo Giá");
+assert.equal(cleanMetadataTitle("Chính Sách Báo Giá | Hathanhhome.vn | Hà Thành Home"), "Chính Sách Báo Giá");
+assert.equal(cleanMetadataTitle("Xây nhà trọn gói - Hà Thành Home"), "Xây nhà trọn gói");
+assert.equal(cleanMetadataTitle("Hà Thành Home"), "Hà Thành Home");

@@ -6,7 +6,7 @@ import { ArrowRight, Compass, Layers, Sparkles, ShieldCheck, CheckCircle2 } from
 import { getSiteSettings } from "@/lib/api";
 
 export const metadata: Metadata = {
-  title: "Dịch vụ Thiết kế & Thi công trọn gói - Hà Thành Home",
+  title: "Dịch vụ Thiết kế & Thi công trọn gói",
   description: "Tổng hợp dịch vụ xây nhà trọn gói, thiết kế thi công nội thất biệt thự, nhà phố, thi công nhà xưởng và nội thất văn phòng chuyên nghiệp bởi Hà Thành Home.",
   alternates: { canonical: "/dich-vu" },
 };
