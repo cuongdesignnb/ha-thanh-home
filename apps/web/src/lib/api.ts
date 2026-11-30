@@ -467,7 +467,7 @@ export const defaultHomepage: Required<Pick<SiteHomepage, "heroSlides" | "aboutB
   heroSlides: [
     {
       eyebrow: "Hà Thành Home",
-      title: "Thiết kế & thi công công trình, nội thất hiện đại",
+      title: "Thiết kế, xây nhà trọn gói & nội thất tại Hà Nội",
       description: "Hà Thành Home mang đến giải pháp trọn gói từ ý tưởng, thiết kế đến thi công hoàn thiện cho nhà ở, biệt thự, văn phòng và showroom.",
       primaryLabel: "Xem dự án nổi bật",
       primaryUrl: "#projects",
@@ -502,7 +502,7 @@ export const defaultHomepage: Required<Pick<SiteHomepage, "heroSlides" | "aboutB
 
 export const defaultXayNhaLanding: LandingWithDefaults<XayNhaLanding> = {
   heroEyebrow: "Xây nhà trọn gói",
-  heroTitle: "Giải pháp xây nhà trọn gói từ thiết kế đến bàn giao",
+  heroTitle: "Xây nhà trọn gói tại Hà Nội: từ thiết kế đến bàn giao",
   heroDescription: "Hà Thành Home cung cấp giải pháp xây nhà trọn gói toàn diện, đảm bảo chất lượng - tiến độ - minh bạch chi phí - bảo hành dài hạn.",
   heroImageUrl: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85",
   primaryCtaLabel: "Nhận báo giá",
