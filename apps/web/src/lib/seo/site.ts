@@ -13,6 +13,7 @@ export const siteConfig = {
   name: "Hà Thành Home",
   legalName: "Công ty Cổ phần Thiết kế và Xây dựng Hà Thành",
   taxID: "0108290424",
+  foundingDate: "2018",
   description:
     "Thiết kế, thi công nhà ở, nội thất và công trình trọn gói.",
   url: siteUrl,

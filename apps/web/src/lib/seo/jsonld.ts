@@ -12,6 +12,7 @@ export function buildOrganizationSchema() {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     taxID: siteConfig.taxID,
+    foundingDate: siteConfig.foundingDate,
     url: siteConfig.url,
     logo: siteConfig.logo,
     description: siteConfig.description,
