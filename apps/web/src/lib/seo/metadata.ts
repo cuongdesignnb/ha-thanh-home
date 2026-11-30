@@ -43,7 +43,8 @@ export function buildMetadata(input: SeoInput): Metadata {
   const ogImage = absoluteImageUrl(image);
 
   const metadata: Metadata = {
-    title,
+    // `absolute`: the brand is already in `title`, so skip the root layout's "%s | Hà Thành Home" template.
+    title: { absolute: title },
     description,
     alternates: canonical ? { canonical } : undefined,
     robots: noIndex

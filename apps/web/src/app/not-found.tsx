@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Home, BriefcaseBusiness, FolderKanban, PhoneCall, Newspaper } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Không tìm thấy trang | Hà Thành Home",
+  title: "Không tìm thấy trang",
   description:
     "Trang bạn đang truy cập không tồn tại hoặc đã được thay đổi đường dẫn.",
   robots: { index: false, follow: false },

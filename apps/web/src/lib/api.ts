@@ -724,11 +724,12 @@ export function aboutPageWithDefaults(landing?: Partial<AboutPageConfig>): About
   };
 }
 
-function cleanMetadataTitle(title: string) {
-  return normalizeDisplayTitle(title)
-    .replace(/\s*[|–—-]\s*(Hà Thành Home|Ha Thanh Home)\s*$/gi, "")
-    .replace(/\s*[|–—-]\s*(Hà Thành Home|Ha Thanh Home)\s*$/gi, "")
-    .trim() || "Hà Thành Home";
+/** Strip trailing brand/domain suffixes: the root layout's title template appends "| Hà Thành Home" itself. */
+export function cleanMetadataTitle(title: string) {
+  const brandSuffix = /\s*[|–—-]\s*(Hà Thành Home|Ha Thanh Home|(www\.)?hathanhhome\.vn)\s*$/i;
+  let cleaned = normalizeDisplayTitle(title);
+  while (brandSuffix.test(cleaned)) cleaned = cleaned.replace(brandSuffix, "");
+  return cleaned.trim() || "Hà Thành Home";
 }
 
 export function normalizeMenuUrl(url: string): string {

@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return contentMetadata({ ...legacyService, canonicalUrl: null }, "Dịch vụ | Hà Thành Home", `/${slug}`);
   }
 
-  return { title: "Không tìm thấy trang | Hà Thành Home" };
+  return { title: "Không tìm thấy trang" };
 }
 
 export default async function CustomPageDetailPage({ params }: { params: Promise<{ slug: string }> }) {
