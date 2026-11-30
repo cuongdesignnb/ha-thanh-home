@@ -17,7 +17,7 @@ const coreServices = [
     description: "Giải pháp thi công trọn gói toàn diện từ khảo sát, thiết kế bản vẽ, xin phép xây dựng đến bàn giao chìa khóa trao tay.",
     href: "/dich-vu/xay-nha-tron-goi",
     imageUrl: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80",
-    features: ["Bảo hành kết cấu 10 năm", "Không phát sinh chi phí", "Đúng chủng loại vật tư"],
+    features: ["Bảo hành kết cấu 5 năm", "Không phát sinh chi phí", "Đúng chủng loại vật tư"],
   },
   {
     title: "Sản xuất & Thi công nội thất",
@@ -60,7 +60,7 @@ const whyChooseUs = [
   },
   {
     title: "Bảo hành dài hạn",
-    description: "Chính sách bảo hành lên tới 10 năm cho phần kết cấu và hỗ trợ bảo trì nhanh chóng 24/7.",
+    description: "Bảo hành kết cấu nhà ở dân dụng 5 năm, nội thất 2 năm, tính từ ngày bàn giao.",
     icon: ShieldCheck,
   },
 ];

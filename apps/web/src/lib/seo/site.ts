@@ -11,7 +11,8 @@ const siteUrl = (
 
 export const siteConfig = {
   name: "Hà Thành Home",
-  legalName: "Hà Thành Home",
+  legalName: "Công ty Cổ phần Thiết kế và Xây dựng Hà Thành",
+  taxID: "0108290424",
   description:
     "Thiết kế, thi công nhà ở, nội thất và công trình trọn gói.",
   url: siteUrl,
@@ -20,15 +21,19 @@ export const siteConfig = {
   locale: "vi_VN",
   language: "vi",
   phone: "0898 502 333",
-  email: "info@hathanhhome.vn",
+  email: "hathanhhouse@gmail.com",
   address: {
-    streetAddress: "Hà Nội",
-    addressLocality: "Hà Nội",
+    streetAddress: "Số 42, Tổ 18, Khu tập thể Trường Cao đẳng Du lịch Hà Nội",
+    addressLocality: "Phường Nghĩa Đô",
     addressRegion: "Hà Nội",
     addressCountry: "VN",
   },
-  sameAs: [] as string[],
-  areaServed: ["Hà Nội", "Ninh Bình", "Miền Bắc", "Việt Nam"],
+  sameAs: [
+    "https://www.facebook.com/hathanhhome.vn",
+    "https://trangvangvietnam.com/listings/1188049329/cong_ty_co_phan_thiet_ke_va_xay_dung_ha_thanh.html",
+  ] as string[],
+  areaServed: ["Hà Nội", "Miền Bắc"],
+  openingHours: "Mo-Su 08:00-22:00",
   priceRange: "$$",
 } as const;
 

@@ -2045,7 +2045,7 @@ function ThemeSettingsPanel({ roles }: { roles: string[] }) {
     name: "Hà Thành Home",
     tagline: "Thiết kế - Thi công - Nội thất",
     hotline: "0966 123 456",
-    email: "info@hathanhhome.vn",
+    email: "hathanhhouse@gmail.com",
     address: "Hà Nội, Việt Nam",
     facebook: "",
     zalo: "",
@@ -2347,7 +2347,7 @@ function ThemeSettingsPanel({ roles }: { roles: string[] }) {
           <LogoPickerField label="Logo thương hiệu chính" value={values.logoUrl || ""} onChange={(url) => setValues({ ...values, logoUrl: url })} />
           <LogoPickerField label="Favicon website (Biểu tượng thanh địa chỉ)" value={values.faviconUrl || ""} onChange={(url) => setValues({ ...values, faviconUrl: url })} />
           <label>Hotline<input value={values.hotline} onChange={(event) => setValues({ ...values, hotline: event.target.value })} placeholder="0966 123 456" /></label>
-          <label>Email<input value={values.email} onChange={(event) => setValues({ ...values, email: event.target.value })} placeholder="info@hathanhhome.vn" /></label>
+          <label>Email<input value={values.email} onChange={(event) => setValues({ ...values, email: event.target.value })} placeholder="hathanhhouse@gmail.com" /></label>
           <label className="wide">Địa chỉ<textarea value={values.address} onChange={(event) => setValues({ ...values, address: event.target.value })} rows={3} placeholder="Số 123 Nguyễn Trãi, Hà Nội" /></label>
           <label>Facebook<input value={values.facebook} onChange={(event) => setValues({ ...values, facebook: event.target.value })} placeholder="https://facebook.com/..." /></label>
           <label>Số điện thoại Zalo hoặc link Zalo chat<input value={values.zalo} onChange={(event) => setValues({ ...values, zalo: event.target.value })} placeholder="Ví dụ: 0966123456 hoặc https://zalo.me/..." /></label>
@@ -2711,7 +2711,7 @@ function SettingsPanel({ roles }: { roles: string[] }) {
           <LogoPickerField label="Logo thương hiệu chính" value={values.logoUrl || ""} onChange={(url) => setValues({ ...values, logoUrl: url })} />
           <LogoPickerField label="Favicon website (Biểu tượng thanh địa chỉ)" value={values.faviconUrl || ""} onChange={(url) => setValues({ ...values, faviconUrl: url })} />
           <label>Hotline<input value={values.hotline} onChange={(event) => setValues({ ...values, hotline: event.target.value })} placeholder="0966 123 456" /></label>
-          <label>Email<input value={values.email} onChange={(event) => setValues({ ...values, email: event.target.value })} placeholder="info@hathanhhome.vn" /></label>
+          <label>Email<input value={values.email} onChange={(event) => setValues({ ...values, email: event.target.value })} placeholder="hathanhhouse@gmail.com" /></label>
           <label className="wide">Địa chỉ<textarea value={values.address} onChange={(event) => setValues({ ...values, address: event.target.value })} rows={3} placeholder="Số 123 Nguyễn Trãi, Hà Nội" /></label>
           <label>Facebook<input value={values.facebook} onChange={(event) => setValues({ ...values, facebook: event.target.value })} placeholder="https://facebook.com/..." /></label>
           <label>Zalo<input value={values.zalo} onChange={(event) => setValues({ ...values, zalo: event.target.value })} placeholder="https://zalo.me/..." /></label>

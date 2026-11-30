@@ -17,7 +17,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const settings = await getSiteSettings();
   const identity = settings["site.identity"] || {};
   const hotline = identity.hotline || "0898 502 333";
-  const email = identity.email || "info@hathanhhome.vn";
+  const email = identity.email || "hathanhhouse@gmail.com";
   const address = identity.address || "Hà Nội, Việt Nam";
 
   const schemas = [

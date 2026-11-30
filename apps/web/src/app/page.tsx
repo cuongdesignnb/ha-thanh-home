@@ -139,7 +139,7 @@ function ExpertiseSection({ homepage }: { homepage: SiteHomepage }) {
           <article className="feature-card interior">
             <div>
               <h3>Khối Nội Thất</h3>
-              <ul><li>Thiết kế, sản xuất và thi công nội thất</li><li>Căn hộ, biệt thự, văn phòng, showroom</li><li>Cải tạo nội thất và tối ưu không gian</li><li>Vật liệu, sản phẩm, hoàn thiện trọn gói</li></ul>
+              <ul><li>Thiết kế, sản xuất và thi công nội thất</li><li>Căn hộ, biệt thự, văn phòng, showroom</li><li>Bố trí công năng, tối ưu không gian</li><li>Vật liệu, sản phẩm, hoàn thiện trọn gói</li></ul>
               <a className="cta secondary" href="/du-an/noi-that">Tìm hiểu nội thất</a>
             </div>
           </article>
