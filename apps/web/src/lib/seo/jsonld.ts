@@ -51,6 +51,7 @@ export function buildLocalBusinessSchema() {
     },
     areaServed: siteConfig.areaServed,
     openingHours: siteConfig.openingHours,
+    hasMap: siteConfig.googleMapsUrl,
     sameAs: siteConfig.sameAs,
     priceRange: siteConfig.priceRange,
   };

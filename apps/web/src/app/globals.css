@@ -332,6 +332,72 @@
   gap: 22px;
 }
 
+.xay-nha-cost-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.xay-nha-cost-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.xay-nha-cost-table th,
+.xay-nha-cost-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.xay-nha-cost-table thead th {
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.xay-nha-cost-table tbody tr:last-child th,
+.xay-nha-cost-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.xay-nha-cost-table tbody th {
+  font-weight: 500;
+}
+
+.xay-nha-cost-table tbody th a {
+  color: var(--green);
+}
+
+.xay-nha-cost-table td strong {
+  color: var(--green-deep);
+  white-space: nowrap;
+}
+
+/* Phones: one card per project so the budget is never scrolled out of view. */
+@media (max-width: 720px) {
+  .xay-nha-cost-table { min-width: 0; }
+  .xay-nha-cost-table thead { display: none; }
+  .xay-nha-cost-table,
+  .xay-nha-cost-table tbody,
+  .xay-nha-cost-table tr,
+  .xay-nha-cost-table th,
+  .xay-nha-cost-table td { display: block; }
+  .xay-nha-cost-table tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .xay-nha-cost-table tbody tr:last-child { border-bottom: 0; }
+  .xay-nha-cost-table tbody th,
+  .xay-nha-cost-table td { padding: 4px 0; border-bottom: 0; }
+  .xay-nha-cost-table tbody th { margin-bottom: 6px; }
+  .xay-nha-cost-table td { display: flex; justify-content: space-between; gap: 12px; }
+  .xay-nha-cost-table td::before { content: attr(data-label); color: var(--muted); }
+  .xay-nha-cost-table td { text-align: right; }
+}
+
 .xay-nha-areas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
