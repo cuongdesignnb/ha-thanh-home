@@ -47,8 +47,9 @@ import { heroImageFor, preloadHeroImage } from "@/lib/preload-hero-image";
 import { isLegacyRedirectSource } from "@/lib/legacy-redirects";
 
 export const metadata: Metadata = {
-  title: "Xây nhà trọn gói",
-  description: "Dịch vụ xây nhà trọn gói từ thiết kế, thi công phần thô, hoàn thiện đến bàn giao bởi Hà Thành Home.",
+  title: "Xây nhà trọn gói tại Hà Nội – Báo giá 2026",
+  description:
+    "Xây nhà trọn gói tại Hà Nội từ thiết kế, phần thô, hoàn thiện đến bàn giao. Đơn giá 2026 từ 6–10 triệu/m² tùy gói vật tư (chưa VAT). Nhận dự toán chi tiết.",
   alternates: { canonical: "/dich-vu/xay-nha-tron-goi" },
 };
 
