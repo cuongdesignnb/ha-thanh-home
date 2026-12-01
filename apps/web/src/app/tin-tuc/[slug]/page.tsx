@@ -7,6 +7,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { contentMetadata, getDetail, thumbnailUrl, type Post } from "@/lib/api";
 import { prepareDetailHtml } from "@/lib/rich-content";
 import { buildArticleSchema, buildBreadcrumbSchema } from "@/lib/seo/jsonld";
+import { ContentReviewer } from "@/components/content-reviewer";
 import { withTurnkeyContextLink } from "@/lib/service-context-links";
 import { withBirthYearHubLink } from "@/lib/birth-year-hub-link";
 import { withBuildingYear2027 } from "@/lib/building-year-2027";
@@ -62,6 +63,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
       </section>
       <section className="section">
         <article className="detail-content">
+          <ContentReviewer updatedAt={post.updatedAt || post.publishedAt} />
           <div dangerouslySetInnerHTML={{ __html: prepareDetailHtml(withBuildingYear2027(post.slug, withBirthYearHubLink(post.slug, withTurnkeyContextLink(post.slug, post.contentHtml || `<p>${post.excerpt || "Nội dung bài viết đang được cập nhật."}</p>`)))) }} />
         </article>
       </section>

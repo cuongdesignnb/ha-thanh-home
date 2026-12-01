@@ -4,6 +4,18 @@ import { siteConfig, absoluteUrl, absoluteImageUrl } from "./site";
 /*  Global schemas (rendered once in root layout)                      */
 /* ------------------------------------------------------------------ */
 
+/** The director and architect who reviews the site's technical content. */
+export function buildReviewerPersonSchema() {
+  return {
+    "@type": "Person",
+    "@id": `${siteConfig.url}/#tran-van-manh`,
+    name: siteConfig.reviewer.name,
+    honorificPrefix: siteConfig.reviewer.honorificPrefix,
+    jobTitle: siteConfig.reviewer.jobTitle,
+    worksFor: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
 export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
@@ -26,6 +38,7 @@ export function buildOrganizationSchema() {
       addressCountry: siteConfig.address.addressCountry,
     },
     sameAs: siteConfig.sameAs,
+    employee: [buildReviewerPersonSchema()],
   };
 }
 
@@ -194,6 +207,7 @@ export function buildArticleSchema(post: {
       "@type": "Organization",
       name: siteConfig.name,
     },
+    editor: buildReviewerPersonSchema(),
     publisher: { "@id": `${siteConfig.url}/#organization` },
     mainEntityOfPage: absoluteUrl(`/tin-tuc/${post.slug}`),
     inLanguage: "vi-VN",
@@ -224,6 +238,7 @@ export function buildProjectSchema(project: {
     image: imageUrl,
     url: absoluteUrl(`/du-an/${project.slug}`),
     creator: { "@id": `${siteConfig.url}/#organization` },
+    dateCreated: project.year ? String(project.year) : undefined,
     locationCreated: project.location
       ? { "@type": "Place", name: project.location }
       : undefined,

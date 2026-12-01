@@ -374,6 +374,7 @@ export type Post = {
   ogTitle?: string | null;
   ogDescription?: string | null;
   publishedAt?: string | null;
+  updatedAt?: string | null;
 };
 
 export type CustomPage = {

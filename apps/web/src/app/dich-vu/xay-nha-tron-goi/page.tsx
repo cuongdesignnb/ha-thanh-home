@@ -48,6 +48,7 @@ import { resolveServiceDisplayPricing, SERVICE_DISPLAY_REFERENCE_NOTE } from "@/
 import { heroImageFor, preloadHeroImage } from "@/lib/preload-hero-image";
 import { isLegacyRedirectSource } from "@/lib/legacy-redirects";
 import { turnkeyReferenceProjects, type ReferenceProject } from "@/lib/reference-projects";
+import { ContentReviewer } from "@/components/content-reviewer";
 
 export const metadata: Metadata = {
   title: "Xây nhà trọn gói tại Hà Nội – Báo giá 2026",
@@ -234,7 +235,7 @@ function ProjectShowcase({ projects, landing }: { projects: LandingProjectCard[]
   );
 }
 
-type ReferenceCostRow = ReferenceProject & { title: string; floorArea?: string; budget: string };
+type ReferenceCostRow = ReferenceProject & { title: string; floorArea?: string; budget: string; year?: number };
 
 async function getReferenceCostRows(): Promise<ReferenceCostRow[]> {
   const details = await Promise.all(
@@ -247,6 +248,7 @@ async function getReferenceCostRows(): Promise<ReferenceCostRow[]> {
       ...ref,
       title: project.title,
       floorArea: project.areaValue ? `${project.areaValue} m²` : undefined,
+      year: project.year || undefined,
       budget: `${project.budgetRange.trim()}${/đồng|vnđ/i.test(project.budgetRange) ? "" : " đồng"}`,
     }];
   });
@@ -266,13 +268,14 @@ function RealCostSection({ rows }: { rows: ReferenceCostRow[] }) {
         <div className="xay-nha-cost-table-wrap">
           <table className="xay-nha-cost-table">
             <thead>
-              <tr><th scope="col">Công trình</th><th scope="col">Địa điểm</th><th scope="col">Quy mô</th><th scope="col">Tổng diện tích sàn</th><th scope="col">Ngân sách thực tế</th></tr>
+              <tr><th scope="col">Công trình</th><th scope="col">Địa điểm</th><th scope="col">Năm hoàn thành</th><th scope="col">Quy mô</th><th scope="col">Tổng diện tích sàn</th><th scope="col">Ngân sách thực tế</th></tr>
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.slug}>
                   <th scope="row"><a href={`/du-an/${row.slug}`}>{row.title}</a></th>
                   <td data-label="Địa điểm">{row.place}</td>
+                  <td data-label="Năm hoàn thành">{row.year || "Đang cập nhật"}</td>
                   <td data-label="Quy mô">{row.storeys}</td>
                   <td data-label="Tổng diện tích sàn">{row.floorArea || "Xem chi tiết"}</td>
                   <td data-label="Ngân sách thực tế"><strong>{row.budget}</strong></td>
@@ -281,6 +284,7 @@ function RealCostSection({ rows }: { rows: ReferenceCostRow[] }) {
             </tbody>
           </table>
         </div>
+        <ContentReviewer />
       </div>
     </section>
   );

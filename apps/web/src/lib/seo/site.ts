@@ -36,6 +36,13 @@ export const siteConfig = {
     "https://www.facebook.com/hathanhhome.vn",
     "https://trangvangvietnam.com/listings/1188049329/cong_ty_co_phan_thiet_ke_va_xay_dung_ha_thanh.html",
   ] as string[],
+  /** Reviews the company's technical content (owner-confirmed 01/12/2026). */
+  reviewer: {
+    name: "Trần Văn Mạnh",
+    honorificPrefix: "KTS.",
+    jobTitle: "Giám đốc, Kiến trúc sư",
+    jobTitleDisplay: "Giám đốc",
+  },
   areaServed: ["Hà Nội", "Miền Bắc"],
   openingHours: "Mo-Su 08:00-22:00",
   priceRange: "$$",
