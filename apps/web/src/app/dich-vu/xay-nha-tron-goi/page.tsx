@@ -31,11 +31,13 @@ import { RelatedContent } from "@/components/related-content";
 import { XayNhaQuoteForm } from "@/components/xay-nha-quote-form";
 import {
   fetchLandingProjects,
+  getDetail,
   getSiteSettings,
   type LandingFaq,
   type LandingListItem,
   type LandingProjectCard,
   type LandingTestimonial,
+  type Project,
   xayNhaLandingWithDefaults,
 } from "@/lib/api";
 import { buildBreadcrumbSchema, buildServiceSchema, buildFAQSchema } from "@/lib/seo/jsonld";
@@ -45,6 +47,8 @@ import { prepareDetailHtml } from "@/lib/rich-content";
 import { resolveServiceDisplayPricing, SERVICE_DISPLAY_REFERENCE_NOTE } from "@/lib/service-display-pricing";
 import { heroImageFor, preloadHeroImage } from "@/lib/preload-hero-image";
 import { isLegacyRedirectSource } from "@/lib/legacy-redirects";
+import { turnkeyReferenceProjects, type ReferenceProject } from "@/lib/reference-projects";
+import { ContentReviewer } from "@/components/content-reviewer";
 
 export const metadata: Metadata = {
   title: "Xây nhà trọn gói tại Hà Nội – Báo giá 2026",
@@ -70,6 +74,7 @@ export default async function XayNhaTronGoiPage() {
   preloadHeroImage(landing.heroImageUrl);
   // Merged pages redirect away; never link them from the showcase.
   const projects = (await fetchLandingProjects(landing.projectsSource, { entity: "project", group: "construction" })).filter((project) => !isLegacyRedirectSource(project.href));
+  const costRows = await getReferenceCostRows();
 
   const schemas = [
     buildBreadcrumbSchema([
@@ -98,6 +103,7 @@ export default async function XayNhaTronGoiPage() {
         <ScopeSection landing={landing} />
         <ProcessTimeline landing={landing} />
         <ProjectShowcase projects={projects} landing={landing} />
+        <RealCostSection rows={costRows} />
         <ServiceAreasSection />
         <EstimateSection landing={landing} />
         <WhyChooseSection landing={landing} />
@@ -224,6 +230,61 @@ function ProjectShowcase({ projects, landing }: { projects: LandingProjectCard[]
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+type ReferenceCostRow = ReferenceProject & { title: string; floorArea?: string; budget: string; year?: number };
+
+async function getReferenceCostRows(): Promise<ReferenceCostRow[]> {
+  const details = await Promise.all(
+    turnkeyReferenceProjects.map(async (ref) => ({ ref, project: await getDetail<Project>(`/projects/${ref.slug}`) })),
+  );
+  return details.flatMap(({ ref, project }) => {
+    // A project that is unpublished, redirected or has no budget on record is left out, never shown half-filled.
+    if (!project?.budgetRange || isLegacyRedirectSource(`/du-an/${ref.slug}`)) return [];
+    return [{
+      ...ref,
+      title: project.title,
+      floorArea: project.areaValue ? `${project.areaValue} m²` : undefined,
+      year: project.year || undefined,
+      budget: `${project.budgetRange.trim()}${/đồng|vnđ/i.test(project.budgetRange) ? "" : " đồng"}`,
+    }];
+  });
+}
+
+/** Real budgets of finished builds, so the advertised price range is backed by work the visitor can open. */
+function RealCostSection({ rows }: { rows: ReferenceCostRow[] }) {
+  if (!rows.length) return null;
+  return (
+    <section className="section xay-nha-cost-section" id="chi-phi-thuc-te">
+      <div className="container">
+        <div className="section-title">
+          <span className="eyebrow">Chi phí thực tế</span>
+          <h2>Chi phí thực tế của các công trình Hà Thành Home đã thi công</h2>
+          <p>Ngân sách dưới đây lấy từ hồ sơ của từng công trình đã bàn giao. Mỗi nhà khác nhau về phong cách, diện tích và phạm vi (nội thất, cổng, tường rào, sân), vì vậy hãy mở từng công trình để xem hạng mục cụ thể.</p>
+        </div>
+        <div className="xay-nha-cost-table-wrap">
+          <table className="xay-nha-cost-table">
+            <thead>
+              <tr><th scope="col">Công trình</th><th scope="col">Địa điểm</th><th scope="col">Năm hoàn thành</th><th scope="col">Quy mô</th><th scope="col">Tổng diện tích sàn</th><th scope="col">Ngân sách thực tế</th></tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.slug}>
+                  <th scope="row"><a href={`/du-an/${row.slug}`}>{row.title}</a></th>
+                  <td data-label="Địa điểm">{row.place}</td>
+                  <td data-label="Năm hoàn thành">{row.year || "Đang cập nhật"}</td>
+                  <td data-label="Quy mô">{row.storeys}</td>
+                  <td data-label="Tổng diện tích sàn">{row.floorArea || "Xem chi tiết"}</td>
+                  <td data-label="Ngân sách thực tế"><strong>{row.budget}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ContentReviewer />
       </div>
     </section>
   );
