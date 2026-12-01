@@ -531,7 +531,7 @@ export const defaultXayNhaLanding: LandingWithDefaults<XayNhaLanding> = {
   finalEyebrow: "Bắt đầu cùng Hà Thành Home",
   finalTitle: "Sẵn sàng xây tổ ấm mơ ước của bạn?",
   finalDescription: "Hà Thành Home đồng hành cùng bạn kiến tạo ngôi nhà bền vững - đẹp - tiện nghi.",
-  detailedIntroHtml: "<p>Hà Thành Home tự hào là đơn vị cung cấp giải pháp xây nhà trọn gói toàn diện, với quy trình làm việc khép kín từ khâu tư vấn thiết kế, xin phép xây dựng, thi công phần thô đến hoàn thiện chìa khóa trao tay. Chúng tôi luôn cam kết tối ưu hóa chi phí cho khách hàng, sử dụng vật liệu đúng chủng loại, đảm bảo tiến độ và chất lượng thi công đạt chuẩn kỹ thuật cao nhất.</p><blockquote><p><strong>Cam kết từ Hà Thành Home:</strong> Không bán thầu, không phát sinh chi phí ngoài hợp đồng, bảo hành kết cấu lên đến 10 năm.</p></blockquote>",
+  detailedIntroHtml: "<p>Hà Thành Home tự hào là đơn vị cung cấp giải pháp xây nhà trọn gói toàn diện, với quy trình làm việc khép kín từ khâu tư vấn thiết kế, xin phép xây dựng, thi công phần thô đến hoàn thiện chìa khóa trao tay. Chúng tôi luôn cam kết tối ưu hóa chi phí cho khách hàng, sử dụng vật liệu đúng chủng loại, đảm bảo tiến độ và chất lượng thi công đạt chuẩn kỹ thuật cao nhất.</p><blockquote><p><strong>Cam kết từ Hà Thành Home:</strong> Không bán thầu, không phát sinh chi phí ngoài hợp đồng, bảo hành kết cấu 5 năm.</p></blockquote>",
   detailedIntroCtaLabel: "Nhận báo giá & tư vấn chi tiết",
   detailedIntroCtaUrl: "#du-toan-chi-phi",
   detailedIntroImageUrl: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
@@ -1195,8 +1195,7 @@ export const defaultVanPhongLanding: LandingWithDefaults<VanPhongLanding> = {
     { question: "Hà Thành Home có thiết kế 2D/3D trước khi thi công không?", answer: "Có. Toàn bộ phương án được thiết kế chi tiết và duyệt trước khi triển khai thi công." },
     { question: "Chi phí thi công bao gồm những gì?", answer: "Bao gồm khảo sát, thiết kế, sản xuất, thi công lắp đặt, vật liệu và nghiệm thu bàn giao." },
     { question: "Doanh nghiệp có thể thi công ngoài giờ hành chính không?", answer: "Có. Hà Thành Home hỗ trợ thi công ngoài giờ, cuối tuần để không ảnh hưởng vận hành doanh nghiệp." },
-    { question: "Chính sách bảo hành nội thất văn phòng như thế nào?", answer: "Bảo hành 12 – 24 tháng theo từng hạng mục. Bảo trì miễn phí trọn đời." },
-    { question: "Có hỗ trợ cải tạo, nâng cấp văn phòng đang sử dụng không?", answer: "Có. Hà Thành Home tư vấn và thi công cải tạo, nâng cấp nội thất văn phòng hiện hữu." },
+    { question: "Chính sách bảo hành nội thất văn phòng như thế nào?", answer: "Nội thất văn phòng được bảo hành 2 năm, tính từ ngày bàn giao." },
   ],
 };
 

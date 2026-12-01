@@ -53,7 +53,7 @@ async function main() {
         name: "Hà Thành Home",
         tagline: "Thiết kế - Thi công - Nội thất",
         hotline: "0966 123 456",
-        email: "info@hathanhhome.vn",
+        email: "hathanhhouse@gmail.com",
         address: "Hà Nội, Việt Nam",
         facebook: "",
         zalo: "",

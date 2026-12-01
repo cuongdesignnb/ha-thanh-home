@@ -10,6 +10,9 @@ export function buildOrganizationSchema() {
     "@type": "Organization",
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
+    legalName: siteConfig.legalName,
+    taxID: siteConfig.taxID,
+    foundingDate: siteConfig.foundingDate,
     url: siteConfig.url,
     logo: siteConfig.logo,
     description: siteConfig.description,
@@ -29,9 +32,12 @@ export function buildOrganizationSchema() {
 export function buildLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "GeneralContractor",
     "@id": `${siteConfig.url}/#localbusiness`,
     name: siteConfig.name,
+    legalName: siteConfig.legalName,
+    taxID: siteConfig.taxID,
+    parentOrganization: { "@id": `${siteConfig.url}/#organization` },
     image: siteConfig.defaultOgImage,
     url: siteConfig.url,
     telephone: siteConfig.phone,
@@ -44,6 +50,8 @@ export function buildLocalBusinessSchema() {
       addressCountry: siteConfig.address.addressCountry,
     },
     areaServed: siteConfig.areaServed,
+    openingHours: siteConfig.openingHours,
+    sameAs: siteConfig.sameAs,
     priceRange: siteConfig.priceRange,
   };
 }

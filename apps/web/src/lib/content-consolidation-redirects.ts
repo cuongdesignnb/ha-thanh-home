@@ -260,9 +260,9 @@ export const contentConsolidationRedirects: Readonly<Record<string, string>> = {
   "/tin-tuc/huong-dan-cach-tinh-cap-phoi-mac-be-tong-mac-vua-xay-dung-ty-le": "/tin-tuc/cach-tinh-ty-le-cap-phoi-xi-mang-cat-vang-da-nuoc-cho-1m3-cho-be-tong",
   "/huong-dan-cach-tinh-cap-phoi-mac-be-tong-mac-vua-xay-dung-ty-le": "/tin-tuc/cach-tinh-ty-le-cap-phoi-xi-mang-cat-vang-da-nuoc-cho-1m3-cho-be-tong",
   "/dich-vu/huong-dan-cach-tinh-cap-phoi-mac-be-tong-mac-vua-xay-dung-ty-le": "/tin-tuc/cach-tinh-ty-le-cap-phoi-xi-mang-cat-vang-da-nuoc-cho-1m3-cho-be-tong",
-  "/tin-tuc/thi-cong-nha-xuong-mo-rong-san-xuat-cach-lam-nhanh-ma-khong-gian-doan-van-hanh": "/tin-tuc/cai-tao-mo-rong-nha-xuong-dang-hoat-dong-giai-phap-an-toan-dung-tien-do",
-  "/thi-cong-nha-xuong-mo-rong-san-xuat-cach-lam-nhanh-ma-khong-gian-doan-van-hanh": "/tin-tuc/cai-tao-mo-rong-nha-xuong-dang-hoat-dong-giai-phap-an-toan-dung-tien-do",
-  "/dich-vu/thi-cong-nha-xuong-mo-rong-san-xuat-cach-lam-nhanh-ma-khong-gian-doan-van-hanh": "/tin-tuc/cai-tao-mo-rong-nha-xuong-dang-hoat-dong-giai-phap-an-toan-dung-tien-do",
+  "/tin-tuc/thi-cong-nha-xuong-mo-rong-san-xuat-cach-lam-nhanh-ma-khong-gian-doan-van-hanh": "/dich-vu/thi-cong-nha-xuong",
+  "/thi-cong-nha-xuong-mo-rong-san-xuat-cach-lam-nhanh-ma-khong-gian-doan-van-hanh": "/dich-vu/thi-cong-nha-xuong",
+  "/dich-vu/thi-cong-nha-xuong-mo-rong-san-xuat-cach-lam-nhanh-ma-khong-gian-doan-van-hanh": "/dich-vu/thi-cong-nha-xuong",
   "/tin-tuc/nhung-yeu-to-anh-huong-den-chi-phi-xay-dung": "/tin-tuc/chi-phi-xay-dung-cam-nang-du-toan-kiem-soat-ngan-sach",
   "/nhung-yeu-to-anh-huong-den-chi-phi-xay-dung": "/tin-tuc/chi-phi-xay-dung-cam-nang-du-toan-kiem-soat-ngan-sach",
   "/dich-vu/nhung-yeu-to-anh-huong-den-chi-phi-xay-dung": "/tin-tuc/chi-phi-xay-dung-cam-nang-du-toan-kiem-soat-ngan-sach",
@@ -453,4 +453,8 @@ export const contentConsolidationRedirects: Readonly<Record<string, string>> = {
   "/du-an/xay-nha-tron-goi-tai-luong-son-phu-tho": "/du-an/xay-nha-tron-goi-tai-hoa-binh-bao-gia-canh-tranh",
   "/xay-nha-tron-goi-tai-luong-son-phu-tho": "/du-an/xay-nha-tron-goi-tai-hoa-binh-bao-gia-canh-tranh",
   "/dich-vu/xay-nha-tron-goi-tai-luong-son-phu-tho": "/du-an/xay-nha-tron-goi-tai-hoa-binh-bao-gia-canh-tranh",
+  // Factory renovation/upgrade posts (30/11/2026): the company does not take renovation work, so these
+  // service pitches are withdrawn into the factory construction service page.
+  "/tin-tuc/cai-tao-mo-rong-nha-xuong-dang-hoat-dong-giai-phap-an-toan-dung-tien-do": "/dich-vu/thi-cong-nha-xuong",
+  "/tin-tuc/nang-cap-nha-xuong-dat-chuan-pccc-hang-muc-can-lam-truoc-khi-nghiem-thu": "/dich-vu/thi-cong-nha-xuong",
 };

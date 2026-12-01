@@ -7,7 +7,7 @@ const defaultIdentity = {
   name: "Hà Thành Home",
   tagline: "Thiết kế - Thi công - Nội thất",
   hotline: "0898 502 333",
-  email: "info@hathanhhome.vn",
+  email: "hathanhhouse@gmail.com",
   address: "Hà Nội, Việt Nam",
   facebook: "",
   zalo: "",
