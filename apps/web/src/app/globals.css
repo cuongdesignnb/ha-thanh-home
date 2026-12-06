@@ -225,6 +225,17 @@
   line-height: 1.8;
 }
 
+.xay-nha-intro .xay-nha-intro-link {
+  margin: 14px 0 0;
+}
+
+.xay-nha-intro-link a {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .xay-nha-checklist {
   display: grid;
   gap: 10px;
