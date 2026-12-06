@@ -155,6 +155,9 @@ function ServiceIntro({ landing }: { landing: LandingType }) {
           <span className="eyebrow">{landing.introEyebrow}</span>
           <h2>{landing.introTitle}</h2>
           <p>{landing.introDescription}</p>
+          <p className="xay-nha-intro-link">
+            <a href="/du-an/bao-gia-noi-that-van-phong">Xem cách tính báo giá nội thất văn phòng theo từng hạng mục</a>
+          </p>
           <ul className="xay-nha-checklist">
             {landing.introChecklist.map((item) => <li key={item}><CheckCircle2 size={18} /> {item}</li>)}
           </ul>
