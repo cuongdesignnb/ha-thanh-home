@@ -6,7 +6,7 @@ import { getGscNotFoundTarget, gscNotFoundRedirects } from "./legacy-redirects-g
 import { getMalformedLegacyTarget, proxy } from "../proxy";
 
 const entries = Object.entries(gscNotFoundRedirects);
-assert.equal(entries.length, 187);
+assert.equal(entries.length, 188);
 
 for (const [source, target] of entries) {
   assert.ok(source.startsWith("/") && target.startsWith("/"), `${source} -> ${target} must be root-relative`);
@@ -36,6 +36,7 @@ const samples: Array<[string, string]> = [
   ["/55+-mau-biet-thu-san-vuon-mai-nhat-duoc-ua-chuong-2026", "https://hathanhhome.vn/mau-thiet-ke-kien-truc/55-mau-biet-thu-san-vuon-mai-nhat-duoc-ua-chuong-2026"],
   ["/%22../co-nen-cung-dong-tho-xay-nha/%22", "https://hathanhhome.vn/tin-tuc/co-nen-cung-dong-tho-xay-nha"],
   ["/xay-nha-tron-goi-tai-xuam-truong-nam-dinh", "https://hathanhhome.vn/du-an/xay-nha-tron-goi-tai-nam-dinh"],
+  ["/xay-nha-tron-goi-tai-thai-nguyen-uy-tin", "https://hathanhhome.vn/xay-nha-tron-goi-thai-nguyen-2026--bao-gia-chi-tiet-thi-cong-uy-tin"],
   ["/xay-nha-tron-goi-tai-hai-d%C6%B0%C6%A1ng", "https://hathanhhome.vn/du-an/xay-nha-tron-goi-tai-hai-duong-cap-nhat-bao-gia-moi-nhat2026"],
 ];
 for (const [rawPath, location] of samples) assert.deepEqual(redirectOf(rawPath), { status: 308, location });

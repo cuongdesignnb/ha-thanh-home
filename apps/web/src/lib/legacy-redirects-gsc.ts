@@ -180,6 +180,7 @@ export const gscNotFoundRedirects: Readonly<Record<string, string>> = {
   "/xay-nha-tron-goi-tai-thai-binh": "/du-an/xay-nha-tron-goi-tai-thai-binh-bao-gia-nam-2026-quy-trinh-tu-a-z",
   "/xay-nha-tron-goi-tai-thai-nguyen": "/xay-nha-tron-goi-thai-nguyen-2026--bao-gia-chi-tiet-thi-cong-uy-tin",
   "/xay-nha-tron-goi-tai-thai-nguyen-5": "/xay-nha-tron-goi-thai-nguyen-2026--bao-gia-chi-tiet-thi-cong-uy-tin",
+  "/xay-nha-tron-goi-tai-thai-nguyen-uy-tin": "/xay-nha-tron-goi-thai-nguyen-2026--bao-gia-chi-tiet-thi-cong-uy-tin",
   "/xay-nha-tron-goi-tai-thanh-hoa": "/du-an/xay-nha-tron-goi-o-thanh-hoa-cong-ty-xay-dung-uy-tin-hathanhhome",
   "/xay-nha-tron-goi-tai-thanh-tri": "/du-an/xay-nha-tron-goi-tai-thanh-tri-bao-gia-truc-tiep",
   "/xay-nha-tron-goi-tai-vinh-phuc": "/du-an/xay-nha-tron-goi-vinh-phuc-bao-gia-chi-tiet-2026",
