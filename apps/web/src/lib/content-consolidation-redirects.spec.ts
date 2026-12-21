@@ -53,6 +53,8 @@ const samples: Array<[string, string]> = [
   ["/tin-tuc/thi-cong-nha-xuong-hung-yen", "https://hathanhhome.vn/dich-vu/thi-cong-nha-xuong"],
   ["/du-an/thi-cong-van-phong-tai-hai-phong", "https://hathanhhome.vn/dich-vu/thi-cong-noi-that-van-phong"],
   ["/tin-tuc/xay-nha-tron-goi-tu-mong-den-noi-that-quy-trinh-chi-phi-va-cach-han-che-phat-sinh", "https://hathanhhome.vn/tin-tuc/xay-nha-tron-goi-tu-mong-den-noi-that"],
+  // The /dich-vu/ alias of the old Nam Dinh quote went through the root alias first; now one hop.
+  ["/dich-vu/xay-nha-tron-goi-tai-nam-dinh-cap-nhat-bao-gia-moi-nhat-2026", "https://hathanhhome.vn/du-an/xay-nha-tron-goi-tai-nam-dinh"],
   // Older maps that pointed into a merged page now go straight to the kept page (one hop).
   ["/xay-nha-tron-goi-tai-ha-noi", "https://hathanhhome.vn/dich-vu/xay-nha-tron-goi"],
   ["/xay-nha-pho-3-tang-tron-goi", "https://hathanhhome.vn/tin-tuc/xay-nha-pho-3-tang-tron-goi-chi-phi-tien-do-va-hang-muc-thi-cong"],

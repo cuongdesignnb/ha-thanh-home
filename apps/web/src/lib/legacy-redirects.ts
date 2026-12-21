@@ -41,6 +41,8 @@ export const legacySeoRedirects: Readonly<Record<string, string>> = {
   "/xay-nha-tron-goi-tai-dong-anh-don-vi-thi-cong-chuyen-nghiep-ha-thanh-home": "/du-an/xay-nha-tron-goi-dong-anh-don-vi-thi-cong-chuyen-nghiep",
   "/xat-nha-tron-goi-tai-phuc-tho-cap-nhap-bao-gia-moi-nhat-hien-nay": "/du-an/xay-nha-tron-goi-phuc-tho-cap-nhat-bao-gia-nam-2026",
   "/xay-nha-tron-goi-tai-nam-dinh-cap-nhat-bao-gia-moi-nhat-2026": "/du-an/xay-nha-tron-goi-tai-nam-dinh",
+  // Otherwise /dich-vu/[slug] sends it to the root alias first: 308 -> 308 -> 200.
+  "/dich-vu/xay-nha-tron-goi-tai-nam-dinh-cap-nhat-bao-gia-moi-nhat-2026": "/du-an/xay-nha-tron-goi-tai-nam-dinh",
   "/bao-gia-xay-nha-tron-goi-tai-ha-noi-minh-bach-ha-thanh-home": "/dich-vu/xay-nha-tron-goi",
   "/bao-gia-xay-nha-tron-goi-ha-thanh-home-uy-tin-chat-luong": "/dich-vu/xay-nha-tron-goi",
   "/xay-nha-tron-goi-tai-son-tay-cam-ket-chuan-tien-do": "/du-an/xay-nha-tron-goi-son-tay-cam-ket-chuan-tien-do",
